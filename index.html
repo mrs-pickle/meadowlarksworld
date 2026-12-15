@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meadowlark's World: Whisker Academy</title>
+  <meta name="description" content="A cozy kitten reading game for young learners: letter sounds, blending and spelling, played with a grown-up. By Keystone Hill LLC.">
+  <meta name="theme-color" content="#fdf8ee">
+  <link rel="icon" href="assets/paw.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <style>
+    @font-face { font-family: 'Andika'; src: url('assets/Andika-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Andika'; src: url('assets/Andika-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+    :root {
+      --paper: #fdf8ee;
+      --ink: #2b2b2b;
+      --line: #221d19;
+      --tile: #fbf5e6;
+      --shadow: rgba(122, 85, 48, 0.22);
+      --gold: #ffc93c;
+      --cream: #f5dc99;
+      --blue: #b4cdff;
+      --green: #badeae;
+      --rose: #f3bdcc;
+      --lilac: #cfbdea;
+      --font: 'Andika', 'Atkinson Hyperlegible', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    :focus-visible { outline: 4px solid #5d86b8; outline-offset: 4px; }
+
+    /* Hero: the academy drawing, title card on top */
+    .hero {
+      position: relative;
+      min-height: min(92vh, 820px);
+      background: url('assets/academy.webp') center bottom / cover no-repeat, var(--paper);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(24px, 6vh, 64px) 16px 0;
+      border-bottom: 4px solid var(--line);
+    }
+    .royal {
+      position: absolute;
+      bottom: 3%;
+      width: clamp(150px, 15vw, 220px);
+      aspect-ratio: 176 / 317;
+      filter: drop-shadow(0 6px 0 var(--shadow));
+    }
+    .royal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .royal.princess { left: max(16px, calc(50% - 560px)); }
+    .royal.prince { right: max(16px, calc(50% - 560px)); }
+    .royals { display: contents; }
+    .title-card {
+      background: var(--tile);
+      border: 4px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 8px 0 var(--shadow);
+      padding: 24px clamp(20px, 4vw, 44px) 28px;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      transform: rotate(-1deg);
+    }
+    .title-card .icon {
+      width: 88px; height: 88px;
+      margin: -68px auto 8px;
+      border: 4px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5.5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+    h1 .sub { display: block; font-size: 0.62em; color: #7a5530; margin-top: 6px; }
+    .tagline { margin: 14px 0 22px; font-size: clamp(18px, 2.4vw, 22px); }
+
+    .stores { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .store {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-width: 210px;
+      padding: 10px 22px 10px 16px;
+      background: var(--line);
+      color: #fff;
+      text-decoration: none;
+      border: 4px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--shadow);
+      transition: transform .12s ease, box-shadow .12s ease;
+      text-align: left;
+    }
+    .store:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--shadow); }
+    .store:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+    .store svg { width: 30px; height: 30px; flex: none; fill: #fff; }
+    .store small { display: block; font-size: 13px; line-height: 1.1; opacity: .85; }
+    .store strong { display: block; font-size: 22px; line-height: 1.15; }
+    .soon { margin: 14px 0 0; font-size: 15px; color: #7a5530; }
+
+    /* Body sections */
+    main { max-width: 1040px; margin: 0 auto; padding: 56px 16px 24px; }
+    .intro { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+    .intro h2, .features h2 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; }
+    .intro p { margin: 0 0 12px; }
+
+    .features h2 { text-align: center; margin-bottom: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--tile);
+      border: 4px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 var(--shadow);
+      padding: 20px 22px 22px;
+    }
+    .card:nth-child(1) { background: var(--cream); transform: rotate(-1deg); }
+    .card:nth-child(2) { background: var(--green); transform: rotate(.6deg); }
+    .card:nth-child(3) { background: var(--blue);  transform: rotate(-.4deg); }
+    .card:nth-child(4) { background: var(--rose);  transform: rotate(.8deg); }
+    .card:nth-child(5) { background: var(--lilac); transform: rotate(-.8deg); }
+    .card:nth-child(6) { background: var(--paper); transform: rotate(.4deg); }
+    .card h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
+    .card p { margin: 0; font-size: 18px; }
+
+    .about { display: grid; gap: 28px; margin: 0 0 56px; }
+    .about-card {
+      background: var(--tile);
+      border: 4px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 6px 0 var(--shadow);
+      padding: 24px 28px;
+    }
+    .about-card h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
+    .about-card p { margin: 0 0 12px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card.story { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; background: var(--lilac); }
+
+    .grownups {
+      margin: 56px auto 0;
+      display: grid; grid-template-columns: 1fr 200px; gap: 28px; align-items: center;
+      background: var(--tile);
+      border: 4px dashed var(--line);
+      border-radius: 28px;
+      padding: 24px 28px;
+    }
+    .grownups h2 { margin: 0 0 6px; font-size: 28px; }
+    .grownups p { margin: 0; }
+    .cta { text-align: center; margin: 56px 0 8px; }
+    .cta h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 18px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 36px;
+      font-size: 16px;
+      color: #7a5530;
+      border-top: 4px solid var(--line);
+      background: var(--tile);
+      margin-top: 48px;
+    }
+    footer strong { color: var(--ink); }
+
+    @media (max-width: 1080px) {
+      .hero { flex-direction: column; align-items: center; padding-bottom: 12px; }
+      .royals { display: flex; justify-content: center; gap: clamp(24px, 10vw, 120px); margin-top: 28px; }
+      .royal { position: relative; left: auto !important; right: auto !important; bottom: auto; width: clamp(120px, 26vw, 190px); }
+    }
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 18px; }
+      .hero { min-height: 0; background-position: 50% bottom; }
+      .intro { grid-template-columns: 1fr; text-align: center; }
+      .intro img { width: 170px; margin: 0 auto; }
+      .cards { grid-template-columns: 1fr; }
+      .about-card.story { grid-template-columns: 1fr; text-align: center; }
+      .about-card.story img { width: 130px; margin: 0 auto; }
+      .grownups { grid-template-columns: 1fr; text-align: center; }
+      .grownups img { width: 150px; margin: 0 auto; }
+      .store { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .store { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="title-card">
+      <img class="icon" src="assets/icon-192.png" alt="" width="88" height="88">
+      <h1>Meadowlark's World <span class="sub">Whisker Academy</span></h1>
+      <p class="tagline">A learn-to-read game for elementary students with dyslexia. Children join a princess or prince and a friendly kitten at Whisker Academy, learning letter sounds, blending words and spelling, one small lesson at a time.</p>
+      <div class="stores" id="download">
+        <a class="store" href="#" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.27c.6-.73 1.01-1.75.9-2.77-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.56-1.23z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="store" href="#" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7-9.6-9.7zm10.6 10.7l2.6 2.6-11.5 6.6 8.9-9.2zm0-2L5.8 1.8l11.5 6.6-2.6 2.6zm3.6-2l3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-2.8-2.6 2.8-2.6z"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+      <p class="soon">Coming soon to iPhone, iPad and Android.</p>
+    </div>
+    <div class="royals">
+      <div class="royal princess" role="img" aria-label="The princess, in a teal gown and gold crown">
+        <img src="assets/princess-body.webp" alt=""><img src="assets/princess-outfit.webp" alt=""><img src="assets/princess-hair.webp" alt=""><img src="assets/princess-crown.webp" alt="">
+      </div>
+      <div class="royal prince" role="img" aria-label="The prince, in a royal robe and gold crown">
+        <img src="assets/prince-body.webp" alt=""><img src="assets/prince-outfit.webp" alt=""><img src="assets/prince-hair.webp" alt=""><img src="assets/prince-crown.webp" alt="">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <img src="assets/kitten-orange-cheer.webp" alt="A cheering orange kitten" width="220" height="220">
+      <div>
+        <h2>What is Whisker Academy?</h2>
+        <p>Whisker Academy is a reading game developed for young students with dyslexia and other early readers who are struggling to learn through common classroom methods. Your child joins a kitten student at a storybook academy, and every lesson builds real reading skills: hearing sounds, matching them to letters, blending them into words, and spelling those words back.</p>
+        <p>Lessons are short and gentle, with a friendly voice that reads every instruction aloud, so kids who can't read yet can still play.</p>
+      </div>
+    </section>
+
+    <section class="about">
+      <article class="about-card">
+        <h2>Built by parents and reading specialists</h2>
+        <p>Whisker Academy was developed by parents working side by side with experienced elementary reading specialists. Its lessons follow a structured literacy approach: explicit, systematic phonics taught in a careful order, with plenty of review, so that each new skill rests on the last.</p>
+        <p>This is the same kind of step-by-step method used by research-based reading intervention programs, many of which share their teaching materials freely online for families and schools. Whisker Academy turns that kind of practice into short, playful lessons a child can do at home.</p>
+      </article>
+      <article class="about-card story">
+        <img src="assets/kitten-gray-think.webp" alt="A gray kitten thinking" width="160" height="160">
+        <div>
+          <h2>A story from a child's imagination</h2>
+          <p>In the game, a princess or prince and a friendly kitten discover the power of words together at Whisker Academy, where reading a word out loud brings it to life. That story wasn't invented by a studio. It matches the imaginary play world of our daughter, who dreamed up Whisker Academy and all of its characters while playing with her friends and her brother.</p>
+          <p>We built the game inside her world so that reading practice would feel like stepping into one of her own adventures.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="features">
+      <h2>Inside the academy</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Sounds first</h3>
+          <p>Kids hear each letter sound clearly, then find it, trace it and say it.</p>
+        </article>
+        <article class="card">
+          <h3>Blend and spell</h3>
+          <p>Sounds come together into words, step by step, with tiles that are easy for small hands.</p>
+        </article>
+        <article class="card">
+          <h3>A story to follow</h3>
+          <p>Lessons unlock chapters of a storybook adventure with a cast of friendly characters.</p>
+        </article>
+        <article class="card">
+          <h3>Dress-up rewards</h3>
+          <p>Practice earns outfits and capes for your kitten, so there's always something to look forward to.</p>
+        </article>
+        <article class="card">
+          <h3>Brain breaks</h3>
+          <p>Short, playful breaks between activities keep energy up and frustration down.</p>
+        </article>
+        <article class="card">
+          <h3>No ads, no chat</h3>
+          <p>A calm, safe space made just for learning. Nothing pops up and nobody can message your child.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="grownups">
+      <div>
+        <h2>Made to play together</h2>
+        <p>Whisker Academy works best with a grown-up nearby. A simple grown-up area shows how lessons are going, and you can help with any step along the way.</p>
+      </div>
+      <img src="assets/kitten-calico-sit.webp" alt="A calico kitten sitting happily" width="200" height="200">
+    </section>
+
+    <section class="cta">
+      <h2>Ready to start reading?</h2>
+      <div class="stores">
+        <a class="store" href="#" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.27c.6-.73 1.01-1.75.9-2.77-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.56-1.23z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="store" href="#" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7-9.6-9.7zm10.6 10.7l2.6 2.6-11.5 6.6 8.9-9.2zm0-2L5.8 1.8l11.5 6.6-2.6 2.6zm3.6-2l3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-2.8-2.6 2.8-2.6z"/></svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Keystone Hill LLC</strong>. All rights reserved.</p>
+    <p>Meadowlark's World&trade; and Whisker Academy&trade; and Syllable Quest&trade; are products of Keystone Hill LLC.</p>
+    <p>Made in Northwest Arkansas by a Mom. Woman Owned Business.</p>
+    <p>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
+  </footer>
+
+</body>
+</html>
