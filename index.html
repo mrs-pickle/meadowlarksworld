@@ -111,8 +111,7 @@
       transition: transform .12s ease, box-shadow .12s ease;
       text-align: left;
     }
-    .store:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--shadow); }
-    .store:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+    .store.badge { cursor: default; }
     .store svg { width: 30px; height: 30px; flex: none; fill: #fff; }
     .store small { display: block; font-size: 13px; line-height: 1.1; opacity: .85; }
     .store strong { display: block; font-size: 22px; line-height: 1.15; }
@@ -178,6 +177,9 @@
       margin-top: 48px;
     }
     footer strong { color: var(--ink); }
+    footer p { margin: 4px 0; }
+    footer a { color: var(--ink); text-underline-offset: 3px; }
+    footer .foot-links { margin: 12px 0; font-size: 18px; font-weight: 700; }
 
     @media (max-width: 1080px) {
       .hero { flex-direction: column; align-items: center; padding-bottom: 12px; }
@@ -199,9 +201,6 @@
       .grownups img { width: 150px; margin: 0 auto; }
       .store { width: 100%; justify-content: center; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .store { transition: none; }
-    }
   </style>
 </head>
 <body>
@@ -212,14 +211,14 @@
       <h1>Meadowlark's World <span class="sub">Whisker Academy</span></h1>
       <p class="tagline">A learn-to-read game for elementary students with dyslexia. Children join a princess or prince and a friendly kitten at Whisker Academy, learning letter sounds, blending words and spelling, one small lesson at a time.</p>
       <div class="stores" id="download">
-        <a class="store" href="https://apps.apple.com/us/charts/iphone/education-apps/6017" aria-label="Download on the App Store">
+        <div class="store badge" role="img" aria-label="Coming soon to the App Store">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.27c.6-.73 1.01-1.75.9-2.77-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.56-1.23z"/></svg>
-          <span><small>Download on the</small><strong>App Store</strong></span>
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/category/GAME_EDUCATIONAL" aria-label="Get it on Google Play">
+          <span><small>Coming soon to the</small><strong>App Store</strong></span>
+        </div>
+        <div class="store badge" role="img" aria-label="Coming soon to Google Play">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7-9.6-9.7zm10.6 10.7l2.6 2.6-11.5 6.6 8.9-9.2zm0-2L5.8 1.8l11.5 6.6-2.6 2.6zm3.6-2l3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-2.8-2.6 2.8-2.6z"/></svg>
-          <span><small>Get it on</small><strong>Google Play</strong></span>
-        </a>
+          <span><small>Coming soon to</small><strong>Google Play</strong></span>
+        </div>
       </div>
       <p class="soon">Coming soon to iPhone, iPad and Android.</p>
     </div>
@@ -300,20 +299,25 @@
     <section class="cta">
       <h2>Ready to start reading?</h2>
       <div class="stores">
-        <a class="store" href="https://apps.apple.com/us/charts/iphone/education-apps/6017" aria-label="Download on the App Store">
+        <div class="store badge" role="img" aria-label="Coming soon to the App Store">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.59 1.1 8.75.73 1.05 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.32-3.5zM14.2 6.27c.6-.73 1.01-1.75.9-2.77-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.08 1.96-.49 2.56-1.23z"/></svg>
-          <span><small>Download on the</small><strong>App Store</strong></span>
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/category/GAME_EDUCATIONAL" aria-label="Get it on Google Play">
+          <span><small>Coming soon to the</small><strong>App Store</strong></span>
+        </div>
+        <div class="store badge" role="img" aria-label="Coming soon to Google Play">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.6-9.7-9.6-9.7zm10.6 10.7l2.6 2.6-11.5 6.6 8.9-9.2zm0-2L5.8 1.8l11.5 6.6-2.6 2.6zm3.6-2l3 1.7c.9.5.9 1.3 0 1.8l-3 1.7-2.8-2.6 2.8-2.6z"/></svg>
-          <span><small>Get it on</small><strong>Google Play</strong></span>
-        </a>
+          <span><small>Coming soon to</small><strong>Google Play</strong></span>
+        </div>
       </div>
+      <p class="soon">Coming soon to iPhone, iPad and Android.</p>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 <strong>Keystone Hill LLC</strong>. All rights reserved.</p>
+    <p>Meadowlark's World is a product of Keystone Hill LLC</p>
+    <p>1004 S Mount Olive St, Ste A PMB 1028, Siloam Springs, AR 72761</p>
+    <p>Contact: <a href="mailto:hello@meadowlarksworld.com">hello@meadowlarksworld.com</a></p>
+    <p class="foot-links"><a href="/privacy">Privacy Policy</a> <span aria-hidden="true">&middot;</span> <a href="mailto:hello@meadowlarksworld.com">Contact</a></p>
     <p>Meadowlark's World&trade; and Whisker Academy&trade; and Syllable Quest&trade; are products of Keystone Hill LLC.</p>
     <p>Made in Northwest Arkansas by a Mom. Woman Owned Business.</p>
     <p>App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
